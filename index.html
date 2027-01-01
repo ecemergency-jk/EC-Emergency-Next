@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b45">
+<title>EC Emergency - Every Life Matters</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071b45;color:#17233c;font-family:Arial,sans-serif}
+header{background:#0b2455;color:white;text-align:center;padding:25px 15px}
+.logo{width:105px;height:105px;margin:auto;border:5px solid white;border-radius:28px;background:#e3212c;display:grid;place-items:center;font-size:42px;font-weight:bold;box-shadow:0 0 22px #168cff}
+h1{margin:12px 0 4px;font-size:27px}
+header p{margin:5px;color:#dceaff}
+main{max-width:520px;margin:auto;padding:16px}
+.card{background:white;border-radius:20px;padding:20px;margin-bottom:15px;box-shadow:0 5px 20px #0003}
+.warning{background:#fff0f0;color:#92252b;border-left:5px solid #e3212c;padding:12px;border-radius:9px;font-size:14px}
+.sos{width:100%;height:105px;background:#e3212c;color:white;border:0;border-radius:18px;font-size:32px;font-weight:bold;margin:15px 0}
+.silent{width:100%;padding:16px;background:#101b32;color:white;border:0;border-radius:13px;font-size:18px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{padding:15px 7px;border:1px solid #dce3ed;border-radius:13px;background:#f7f9fd;text-align:center;font-weight:bold}
+.item span{display:block;font-size:27px;margin-bottom:7px}
+h2{font-size:19px;margin-top:0}
+input,select{width:100%;padding:13px;border:1px solid #ccd5e2;border-radius:10px;margin:7px 0 14px;font-size:16px}
+.note{font-size:13px;color:#536174;line-height:1.6}
+footer{text-align:center;color:#dceaff;padding:18px;font-size:13px}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EC</div>
+<h1>EC EMERGENCY</h1>
+<p>EVERY LIFE MATTERS</p>
+</header>
+<main>
+<div class="card">
+<div class="warning">
+<strong>முக்கிய அறிவிப்பு:</strong> இது அவசர உதவிக்கான செயலி. அரசு அவசர சேவைகளுக்கு மாற்றாகாது.
+</div>
+<h2 style="margin-top:20px">அவசர உதவி</h2>
+<button class="sos" onclick="alert('இது சோதனை வடிவமைப்பு மட்டுமே. உண்மையான SOS அனுப்பப்படவில்லை.')">SOS</button>
+<button class="silent" onclick="alert('இது சோதனை வடிவமைப்பு மட்டுமே. எச்சரிக்கை அனுப்பப்படவில்லை.')">Silent SOS</button>
+</div>
+<div class="card">
+<h2>என்ன அவசர உதவி தேவை?</h2>
+<div class="grid">
+<div class="item"><span>🚑</span>மருத்துவ உதவி</div>
+<div class="item"><span>🛡️</span>பாதுகாப்பு உதவி</div>
+<div class="item"><span>🔥</span>தீ விபத்து</div>
+<div class="item"><span>🚨</span>பொது அவசரம்</div>
+</div>
+</div>
+<div class="card">
+<h2>மருத்துவ விவரங்கள்</h2>
+<label>ரத்த வகை</label>
+<select><option>தேர்ந்தெடுக்கவும்</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+<label>ஒவ்வாமை / முக்கிய மருத்துவக் குறிப்பு</label>
+<input placeholder="விவரங்களை உள்ளிடவும்">
+<h2>அவசரத் தொடர்பு</h2>
+<input placeholder="குடும்பத்தினர் பெயர்">
+<input placeholder="தொடர்பு எண்" type="tel">
+</div>
+<div class="card">
+<h2>பாதுகாப்பு உறுதிமொழி</h2>
+<p class="note">உங்கள் தனிப்பட்ட தகவல்கள் பாதுகாப்பாக வைக்கப்பட வேண்டும். உங்கள் அனுமதியின்றி இருப்பிடமும் மருத்துவ விவரங்களும் பொதுமக்களுக்குப் பகிரப்படக்கூடாது.</p>
+</div>
+</main>
+<footer>EC EMERGENCY © 2027<br>EVERY LIFE MATTERS</footer>
+</body>
+</html>
