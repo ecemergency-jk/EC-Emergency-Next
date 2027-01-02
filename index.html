@@ -1,71 +1,194 @@
+;
 <!DOCTYPE html>
 <html lang="ta">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b45">
 <title>EC Emergency - Every Life Matters</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071b45;color:#17233c;font-family:Arial,sans-serif}
-header{background:#0b2455;color:white;text-align:center;padding:25px 15px}
-.logo{width:105px;height:105px;margin:auto;border:5px solid white;border-radius:28px;background:#e3212c;display:grid;place-items:center;font-size:42px;font-weight:bold;box-shadow:0 0 22px #168cff}
-h1{margin:12px 0 4px;font-size:27px}
-header p{margin:5px;color:#dceaff}
-main{max-width:520px;margin:auto;padding:16px}
-.card{background:white;border-radius:20px;padding:20px;margin-bottom:15px;box-shadow:0 5px 20px #0003}
+body{margin:0;background:#071b45;color:#17233c;font-family:Arial,sans-serif;padding:16px}
+header{text-align:center;color:white;padding:25px 10px}
+.logo{width:105px;height:105px;margin:auto;border:5px solid white;border-radius:28px;background:#e3212c;display:grid;place-items:center;font-size:45px;font-weight:bold}
+header h1{margin:12px 0 4px;font-size:27px}
+header p{font-size:16px;color:#dceaff}
+main{max-width:560px;margin:auto}
+.card{background:white;border-radius:22px;padding:20px;margin-bottom:15px;box-shadow:0 5px 20px #0003}
 .warning{background:#fff0f0;color:#92252b;border-left:5px solid #e3212c;padding:12px;border-radius:9px;font-size:14px}
-.sos{width:100%;height:105px;background:#e3212c;color:white;border:0;border-radius:18px;font-size:32px;font-weight:bold;margin:15px 0}
-.silent{width:100%;padding:16px;background:#101b32;color:white;border:0;border-radius:13px;font-size:18px;font-weight:bold}
+h2{font-size:21px;margin-top:0}
+button{cursor:pointer;border:0;border-radius:13px;font-weight:bold}
+.sos{width:100%;height:105px;background:#e3212c;color:white;font-size:32px;margin:10px 0}
+.silent{width:100%;padding:16px;background:#101b32;color:white;font-size:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{padding:15px 7px;border:1px solid #dce3ed;border-radius:13px;background:#f7f9fd;text-align:center;font-weight:bold}
+.item{padding:18px 8px;border:1px solid #dce3ed;border-radius:18px;background:#f7f9fd;text-align:center;font-weight:bold;font-size:17px}
 .item span{display:block;font-size:27px;margin-bottom:7px}
-h2{font-size:19px;margin-top:0}
-input,select{width:100%;padding:13px;border:1px solid #ccd5e2;border-radius:10px;margin:7px 0 14px;font-size:16px}
-.note{font-size:13px;color:#536174;line-height:1.6}
+label{display:block;margin:13px 0 6px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;margin-bottom:5px;background:white;color:#17233c}
+textarea{min-height:75px;resize:vertical}
+.save{width:100%;padding:14px;background:#087b50;color:white;font-size:16px;margin-top:12px}
+.location{width:100%;padding:13px;background:#e8f0fe;color:#17233c;margin-top:10px}
+.note{font-size:14px;color:#536174;line-height:1.6}
+.status{font-size:14px;color:#087b50;font-weight:bold;margin-top:10px}
 footer{text-align:center;color:#dceaff;padding:18px;font-size:13px}
-button{cursor:pointer}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">EC</div>
 <h1>EC EMERGENCY</h1>
 <p>EVERY LIFE MATTERS</p>
 </header>
+
 <main>
 <div class="card">
 <div class="warning">
-<strong>முக்கிய அறிவிப்பு:</strong> இது அவசர உதவிக்கான செயலி. அரசு அவசர சேவைகளுக்கு மாற்றாகாது.
+<strong>முக்கிய அறிவிப்பு:</strong>
+இது அவசர உதவிக்கான செயலி. அரசு அவசர சேவைகளுக்கு மாற்றாகாது.
 </div>
-<h2 style="margin-top:20px">அவசர உதவி</h2>
-<button class="sos" onclick="alert('இது சோதனை வடிவமைப்பு மட்டுமே. உண்மையான SOS அனுப்பப்படவில்லை.')">SOS</button>
-<button class="silent" onclick="alert('இது சோதனை வடிவமைப்பு மட்டுமே. எச்சரிக்கை அனுப்பப்படவில்லை.')">Silent SOS</button>
+
+<h2 style="margin-top:22px">அவசர உதவி</h2>
+<button class="sos" onclick="sendSOS(false)">SOS</button>
+<button class="silent" onclick="sendSOS(true)">Silent SOS</button>
 </div>
+
 <div class="card">
 <h2>என்ன அவசர உதவி தேவை?</h2>
 <div class="grid">
-<div class="item"><span>🚑</span>மருத்துவ உதவி</div>
-<div class="item"><span>🛡️</span>பாதுகாப்பு உதவி</div>
-<div class="item"><span>🔥</span>தீ விபத்து</div>
-<div class="item"><span>🚨</span>பொது அவசரம்</div>
+<button class="item" onclick="choose('மருத்துவ உதவி')"><span>🚑</span>மருத்துவ உதவி</button>
+<button class="item" onclick="choose('பாதுகாப்பு உதவி')"><span>🛡️</span>பாதுகாப்பு உதவி</button>
+<button class="item" onclick="choose('தீ விபத்து')"><span>🔥</span>தீ விபத்து</button>
+<button class="item" onclick="choose('பொது அவசரம்')"><span>🚨</span>பொது அவசரம்</button>
 </div>
+<p class="status" id="category">தேர்வு செய்யப்படவில்லை</p>
 </div>
+
 <div class="card">
 <h2>மருத்துவ விவரங்கள்</h2>
+
 <label>ரத்த வகை</label>
-<select><option>தேர்ந்தெடுக்கவும்</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+<select id="blood">
+<option value="">தேர்ந்தெடுக்கவும்</option>
+<option>A+</option><option>A-</option>
+<option>B+</option><option>B-</option>
+<option>O+</option><option>O-</option>
+<option>AB+</option><option>AB-</option>
+</select>
+
 <label>ஒவ்வாமை / முக்கிய மருத்துவக் குறிப்பு</label>
-<input placeholder="விவரங்களை உள்ளிடவும்">
+<textarea id="medical" placeholder="மருத்துவ விவரங்களை உள்ளிடவும்"></textarea>
+
 <h2>அவசரத் தொடர்பு</h2>
-<input placeholder="குடும்பத்தினர் பெயர்">
-<input placeholder="தொடர்பு எண்" type="tel">
+<label>குடும்பத்தினர் பெயர்</label>
+<input id="person" placeholder="குடும்பத்தினர் பெயர்">
+
+<label>தொடர்பு எண்</label>
+<input id="phone" type="tel" inputmode="tel" placeholder="தொடர்பு எண்">
+
+<button class="save" onclick="saveData()">விவரங்களைச் சேமிக்கவும்</button>
+<p class="status" id="saved"></p>
 </div>
+
+<div class="card">
+<h2>GPS இருப்பிடம்</h2>
+<p class="note">அவசரச் செய்தியில் உங்கள் தற்போதைய இருப்பிடத்தை இணைக்கலாம்.</p>
+<button class="location" onclick="getLocation()">எனது இருப்பிடத்தைப் பெறுக</button>
+<p class="status" id="locstatus">இருப்பிடம் பெறப்படவில்லை</p>
+</div>
+
 <div class="card">
 <h2>பாதுகாப்பு உறுதிமொழி</h2>
-<p class="note">உங்கள் தனிப்பட்ட தகவல்கள் பாதுகாப்பாக வைக்கப்பட வேண்டும். உங்கள் அனுமதியின்றி இருப்பிடமும் மருத்துவ விவரங்களும் பொதுமக்களுக்குப் பகிரப்படக்கூடாது.</p>
+<p class="note">
+உங்கள் தனிப்பட்ட தகவல்கள் இந்தச் சாதனத்தில் சேமிக்கப்படும்.
+அனுமதியின்றி பிறருடன் பகிரப்படக்கூடாது.
+அவசரச் செய்தியை அனுப்புவதற்கு முன் SMS செயலியில் சரிபார்க்கவும்.
+</p>
 </div>
 </main>
-<footer>EC EMERGENCY © 2027<br>EVERY LIFE MATTERS</footer>
+
+<footer>
+EC EMERGENCY © 2027<br>
+EVERY LIFE MATTERS
+</footer>
+
+<script>
+let selectedCategory = "பொது அவசரம்";
+let gpsLink = "";
+
+function choose(type){
+ selectedCategory = type;
+ document.getElementById("category").textContent =
+ "தேர்வு: " + type;
+}
+
+function saveData(){
+ const data = {
+ blood:document.getElementById("blood").value,
+ medical:document.getElementById("medical").value,
+ person:document.getElementById("person").value,
+ phone:document.getElementById("phone").value
+ };
+ localStorage.setItem("EC_EMERGENCY_DATA",JSON.stringify(data));
+ document.getElementById("saved").textContent =
+ "விவரங்கள் இந்தச் சாதனத்தில் சேமிக்கப்பட்டன.";
+}
+
+function loadData(){
+ try{
+ const data=JSON.parse(localStorage.getItem("EC_EMERGENCY_DATA")||"{}");
+ document.getElementById("blood").value=data.blood||"";
+ document.getElementById("medical").value=data.medical||"";
+ document.getElementById("person").value=data.person||"";
+ document.getElementById("phone").value=data.phone||"";
+ }catch(e){}
+}
+
+function getLocation(){
+ const status=document.getElementById("locstatus");
+ if(!navigator.geolocation){
+ status.textContent="GPS வசதி கிடைக்கவில்லை";
+ return;
+ }
+ status.textContent="இருப்பிடம் பெறப்படுகிறது...";
+ navigator.geolocation.getCurrentPosition(
+ pos=>{
+ gpsLink="https://maps.google.com/?q="+
+ pos.coords.latitude+","+pos.coords.longitude;
+ status.textContent="இருப்பிடம் கிடைத்தது.";
+ },
+ err=>{
+ status.textContent="இருப்பிட அனுமதி அல்லது GPS சரிபார்க்கவும்.";
+ },
+ {enableHighAccuracy:true,timeout:15000}
+ );
+}
+
+function sendSOS(silent){
+ const data=JSON.parse(localStorage.getItem("EC_EMERGENCY_DATA")||"{}");
+ if(!data.phone){
+ alert("முதலில் அவசரத் தொடர்பு எண்ணைச் சேமிக்கவும்.");
+ return;
+ }
+ const number=data.phone.replace(/[^\d+]/g,"");
+ if(number.length<10){
+ alert("சரியான தொடர்பு எண்ணைச் சரிபார்க்கவும்.");
+ return;
+ }
+ let message="EC EMERGENCY ALERT\n"+
+ "வகை: "+selectedCategory+"\n"+
+ "அவசர உதவி தேவை.\n"+
+ "பெயர்: "+(data.person||"குடும்ப உறுப்பினர்")+"\n"+
+ "ரத்த வகை: "+(data.blood||"தெரியவில்லை")+"\n"+
+ "மருத்துவக் குறிப்பு: "+(data.medical||"இல்லை")+"\n"+
+ (gpsLink?"இருப்பிடம்: "+gpsLink:"இருப்பிடம் கிடைக்கவில்லை");
+ if(silent){
+ message="SILENT SOS ALERT\n"+message;
+ }
+ window.location.href="sms:"+number+"?body="+encodeURIComponent(message);
+}
+
+loadData();
+</script>
 </body>
 </html>
